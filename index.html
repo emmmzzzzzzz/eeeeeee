@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff5fa">
+<title>Petal Case File | Study Planner v2</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<div class="floating flower f1">✿</div><div class="floating flower f2">❀</div><div class="floating gem g1">✧</div><div class="floating flower f3">✾</div>
+<main class="app-shell">
+<header class="hero panel">
+ <div class="topline"><span>✦ THE LITTLE STUDY DETECTIVE ✦</span><span id="today-label"></span></div>
+ <div class="hero-main"><div><p class="eyebrow">YOUR PERSONAL CASEBOOK</p><h1>Petal <span>Case File</span></h1><p class="hero-copy">今日の小さなミッションを、ひとつずつ解決しよう。</p></div><div class="magnifier" aria-hidden="true">⌕<i>✧</i></div></div>
+ <div class="ribbon">✿　STUDY • PLAN • SOLVE　✿</div>
+</header>
+<section class="overview-grid" aria-label="学習状況">
+ <article class="stat-card"><span class="stat-icon">♡</span><span class="stat-label">のこりの事件</span><strong id="remaining-count">0</strong><small>未完了の課題</small></article>
+ <article class="stat-card"><span class="stat-icon">✧</span><span class="stat-label">解決した事件</span><strong id="completed-count">0</strong><small>完了した課題</small></article>
+ <article class="stat-card"><span class="stat-icon">❀</span><span class="stat-label">累計勉強時間</span><strong id="total-study">0分</strong><small id="level-small">LEVEL 1</small></article>
+</section>
+<section class="panel today-panel">
+ <div class="section-title"><div><span class="kicker">TODAY'S CASE FILE</span><h2>今日の捜査ファイル</h2></div><span class="stamp">TODAY</span></div>
+ <div class="today-grid"><div class="today-focus"><p class="muted" id="today-date-line">今日のミッション</p><strong id="today-task-count">0件</strong><span>今日が締切の課題</span><div class="progress-track"><div id="today-progress"></div></div><small id="today-progress-label">完了 0 / 0</small></div><div class="today-list-wrap"><ul id="today-list" class="today-list"></ul><p id="today-empty" class="empty-mini">今日はまだ事件なし。新しいミッションを登録しよう ✿</p></div></div>
+ <div class="deadline-strip" id="deadline-strip">🔎 直近の締切を確認しよう</div>
+</section>
+<div class="main-grid">
+<section class="panel add-panel"><div class="section-title"><div><span class="kicker">NEW MISSION</span><h2>課題を登録する</h2></div><span class="flower-mark">✿</span></div>
+<form id="todo-form"><label for="todo-input">課題・やること</label><input id="todo-input" type="text" maxlength="100" placeholder="例：英語 Lesson 5 の予習" required>
+<div class="form-two"><div><label for="subject-input">教科</label><select id="subject-input"><option>その他</option><option>国語</option><option>数学</option><option>英語</option><option>理科</option><option>地理歴史・公民</option><option>情報</option><option>家庭科</option><option>保健体育</option><option>芸術</option></select></div><div><label for="due-input">締切日</label><input id="due-input" type="date"></div></div>
+<button class="primary-button" type="submit">＋　ミッションを追加する</button></form><p class="tiny-note">✧ 締切日を入れると、カレンダーにも自動で表示されるよ。</p></section>
+<section class="panel calendar-panel"><div class="section-title"><div><span class="kicker">DATE INVESTIGATION</span><h2>締切カレンダー</h2></div><span class="flower-mark">❀</span></div>
+<div class="calendar-toolbar"><button id="prev-month" class="month-arrow" type="button" aria-label="前の月">‹</button><strong id="month-label"></strong><button id="next-month" class="month-arrow" type="button" aria-label="次の月">›</button><button id="today-button" class="today-button" type="button">今日</button></div>
+<div class="calendar-grid weekdays"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div id="calendar-days" class="calendar-grid calendar-days"></div><div class="calendar-legend"><span class="legend-dot"></span> 締切あり　<span class="legend-today"></span> 今日</div><p id="selected-date-note" class="selected-date-note">日付を選ぶと、その日の課題を確認できるよ。</p></section>
+</div>
+<div class="feature-grid">
+<section class="panel study-panel"><div class="section-title"><div><span class="kicker">FOCUS TIME</span><h2>勉強時間を記録</h2></div><span class="flower-mark">⏱</span></div>
+<label for="study-subject">勉強する教科</label><select id="study-subject"><option>英語</option><option>数学</option><option>国語</option><option>理科</option><option>地理歴史・公民</option><option>情報</option><option>その他</option></select>
+<div class="timer" id="timer-display">00:00:00</div><div class="timer-actions"><button id="timer-start" class="primary-button" type="button">▶ スタート</button><button id="timer-reset" class="secondary-button" type="button">リセット</button></div>
+<div class="manual-log"><label for="manual-minutes">手動で記録（分）</label><div class="inline-form"><input id="manual-minutes" type="number" min="1" max="1440" placeholder="例：30"><button id="manual-add" class="secondary-button" type="button">記録する</button></div></div>
+<div class="study-summary"><strong id="today-study">今日 0分</strong><span id="week-study">今週 0分</span></div><p class="tiny-note">タイマーを止めると、その時間が自動で記録されるよ。</p></section>
+<section class="panel timetable-panel"><div class="section-title"><div><span class="kicker">WEEKLY ROUTINE</span><h2>マイ時間割</h2></div><span class="flower-mark">✎</span></div><p class="tiny-note">曜日と時間を入れて、自分の時間割を作ろう。</p>
+<form id="schedule-form" class="schedule-form"><select id="schedule-day" aria-label="曜日"><option value="1">月</option><option value="2">火</option><option value="3">水</option><option value="4">木</option><option value="5">金</option><option value="6">土</option><option value="0">日</option></select><input id="schedule-time" type="time" value="08:50" aria-label="時間"><input id="schedule-subject" type="text" maxlength="24" placeholder="教科・予定" required><button class="primary-button" type="submit">追加</button></form>
+<div id="timetable" class="timetable"></div></section>
+</div>
+<section class="panel list-panel"><div class="section-title list-heading"><div><span class="kicker">OPEN CASES</span><h2>課題ファイル一覧</h2></div><span class="file-stamp">CASE<br>LIST</span></div>
+<div class="list-controls"><div class="filter-tabs" role="group" aria-label="課題の表示"><button class="filter-button active" data-filter="all" type="button">すべて</button><button class="filter-button" data-filter="open" type="button">未完了</button><button class="filter-button" data-filter="done" type="button">完了</button></div><button id="clear-done" class="text-button" type="button">完了分を整理</button></div><ul id="todo-list" class="todo-list"></ul><div id="empty-message" class="empty-state"><span>🌷</span><strong>ファイルはまだ空っぽ！</strong><p>最初のミッションを登録してみよう。</p></div></section>
+<div class="feature-grid bottom-grid">
+<section class="panel level-panel"><div class="section-title"><div><span class="kicker">YOUR ACHIEVEMENTS</span><h2>称号とレベル</h2></div><span class="flower-mark">♕</span></div><div class="level-display"><div class="level-badge" id="level-badge">1</div><div><strong id="level-name">見習い探偵</strong><p id="level-desc">小さな一歩から捜査開始！</p></div></div><div class="progress-track level-track"><div id="level-progress"></div></div><small id="next-level-text">次のレベルまであと 60 分</small><div id="badges" class="badges"></div></section>
+<section class="panel customize-panel"><div class="section-title"><div><span class="kicker">MY PRETTY DESK</span><h2>デスクを着せ替え</h2></div><span class="flower-mark">💎</span></div><label for="theme-select">テーマカラー</label><select id="theme-select"><option value="rose">ローズピンク</option><option value="lavender">ラベンダー</option><option value="mint">ミント</option><option value="blue">ベビーブルー</option><option value="cream">ミルクティー</option></select><div class="decor-options"><label><input id="flowers-toggle" type="checkbox" checked> お花を飾る ✿</label><label><input id="gems-toggle" type="checkbox" checked> ビジューを飾る 💎</label></div><div class="gem-tray"><span>✧</span><span>◇</span><span>✦</span><span>❀</span><span>✧</span><span>◇</span></div><p class="tiny-note">テーマやデコレーション設定はこのブラウザに保存されるよ。</p></section>
+</div>
+<footer>✿ Made for your little daily victories ✿ <span>データはこのブラウザに自動保存されます</span></footer>
+</main>
+<dialog id="edit-dialog" class="edit-dialog"><form id="edit-form" method="dialog"><div class="section-title"><div><span class="kicker">UPDATE CASE</span><h2>課題を編集</h2></div><span class="flower-mark">✿</span></div><label for="edit-title">課題名</label><input id="edit-title" type="text" maxlength="100" required><div class="form-two"><div><label for="edit-subject">教科</label><select id="edit-subject"><option>その他</option><option>国語</option><option>数学</option><option>英語</option><option>理科</option><option>地理歴史・公民</option><option>情報</option><option>家庭科</option><option>保健体育</option><option>芸術</option></select></div><div><label for="edit-due">締切日</label><input id="edit-due" type="date"></div></div><div class="dialog-actions"><button id="cancel-edit" class="secondary-button" type="button">キャンセル</button><button class="primary-button" type="submit">保存する</button></div></form></dialog>
+</body></html>
